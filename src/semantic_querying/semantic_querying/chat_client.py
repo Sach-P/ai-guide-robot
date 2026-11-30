@@ -5,6 +5,41 @@ import streamlit as st
 from rclpy.node import Node
 from std_msgs.msg import String
 
+st.set_page_config(
+    page_title="AI Guide Robot",
+    page_icon="🤖",
+    layout="centered",
+)
+
+st.markdown(
+    """
+    <style>
+    [data-testid="stChatMessageAvatarUser"] {
+        background-color: #17c1ff;  /* Blue */
+    }
+
+    [data-testid="stChatMessageAvatarAssistant"] {
+        background-color: #10B981;  /* Green */
+    }
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+        background-color: #263445;
+        width: fit-content;
+        max-width: 80%;
+        margin-left: auto;
+        flex-direction: row-reverse;
+        text-align: right;
+    }
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) {
+        background-color: #202422;
+        width: fit-content;
+        max-width: 80%;
+        padding-right: 1rem;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 class ChatClient(Node):
     def __init__(self):
         super().__init__('chat_client')
@@ -40,7 +75,8 @@ def create_client():
     return node
 
 
-st.title('AI Guide Robot 🤖')
+st.title('🤖 AI Guide Robot')
+st.caption("Ask me what you are looking for.")
 
 if 'messages' not in st.session_state:
     st.session_state.messages = []
@@ -70,7 +106,7 @@ def show_chat():
         st.caption('Waiting for the robot to finish...')
 
     message = st.chat_input(
-        'Where would you like to go?',
+        'What are you looking for?',
         disabled=st.session_state.pending_request,
     )
     if message:

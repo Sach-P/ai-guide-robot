@@ -62,6 +62,28 @@ Full robot bringup with NAV2 and slam_toolbox stack + Gazebo environment
 ros2 launch robot_bringup auto_nav.launch.py
 ```
 
+To navigate using a previously generated map instead of SLAM, first save the
+map while SLAM is running:
+
+```bash
+ros2 run nav2_map_server map_saver_cli -f ~/my_robot_map
+```
+
+Stop the SLAM launch, then start AMCL with the saved YAML file (keep its
+accompanying image file in the same location):
+
+```bash
+ros2 launch robot_bringup auto_nav.launch.py use_amcl:=true map:=$HOME/my_robot_map.yaml
+```
+
+In RViz, enable the `/map` display and set its durability policy to
+**Transient Local** so it receives the saved map. Use **2D Pose Estimate** to
+set the robot's initial position and heading on the map before sending a
+navigation goal. The saved map must match the simulated environment and any
+saved semantic object positions must belong to that same map coordinate frame.
+AMCL replaces SLAM as the `map -> odom` transform publisher; the existing EKF
+still provides `odom -> base_footprint`.
+
 Running the semantic mapper to build object database:
 ```bash
 ros2 run semantic_mapping semantic_mapper

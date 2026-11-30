@@ -5,7 +5,7 @@ from launch.actions import (
     DeclareLaunchArgument, TimerAction,
     OpaqueFunction, ExecuteProcess
 )
-from launch.conditions import UnlessCondition
+from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration, Command
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.actions import Node
@@ -15,8 +15,7 @@ def launch_setup(context, *args, **kwargs):
     pkg = get_package_share_directory("rc_car_description")
 
     use_rviz  = LaunchConfiguration("rviz").perform(context)
-    use_slam_config = LaunchConfiguration("use_slam")
-    use_slam  = use_slam_config.perform(context)
+    publish_static_map_tf = LaunchConfiguration("publish_static_map_tf")
     world_arg = LaunchConfiguration("world").perform(context)
     x_pos     = LaunchConfiguration("x").perform(context)
     y_pos     = LaunchConfiguration("y").perform(context)
@@ -109,14 +108,14 @@ def launch_setup(context, *args, **kwargs):
         parameters=[{"use_sim_time": True}],
     )
 
-    # ── 6. Static TF: map -> odom (only when SLAM is disabled) ──
+    # ── 6. Static TF: map -> odom (only without SLAM or AMCL) ──
     map_to_odom = Node(
         package="tf2_ros",
         executable="static_transform_publisher",
         name="map_to_odom",
         arguments=["0", "0", "0", "0", "0", "0", "map", "odom"],
         parameters=[{"use_sim_time": True}],
-        condition=UnlessCondition(use_slam_config),
+        condition=IfCondition(publish_static_map_tf),
     )
 
     world_frame = 'odom'
@@ -219,8 +218,8 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument("rviz",  default_value="true",
             description="Launch RViz2"),
-        DeclareLaunchArgument("use_slam", default_value="false",
-            description="Disable static map->odom when using SLAM"),
+        DeclareLaunchArgument("publish_static_map_tf", default_value="true",
+            description="Publish a static map->odom transform; disable when using SLAM or AMCL"),
         DeclareLaunchArgument("world", default_value="",
             description="Path to SDF world"),
         DeclareLaunchArgument("x",     default_value="-2.74",

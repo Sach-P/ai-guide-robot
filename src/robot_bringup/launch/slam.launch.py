@@ -23,7 +23,7 @@ def generate_launch_description():
         ),
         launch_arguments={
             'rviz': rviz,
-            'use_slam': 'true',
+            'publish_static_map_tf': 'false',
             'world': world,
             'x': x,
             'y': y,

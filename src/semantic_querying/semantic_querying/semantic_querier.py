@@ -17,7 +17,7 @@ from rclpy.node import Node
 from std_msgs.msg import String
 
 OLLAMA_URL = 'http://localhost:11434/api/chat'
-MODEL = 'qwen2.5:3b-instruct'
+MODEL = 'qwen3:4b'
 
 
 SYSTEM = '''
@@ -40,7 +40,8 @@ SYSTEM = '''
             "response": "<your response here>"
         } 
 
-        The response must describe the object associated with the selected ID.
+        The response must describe the object associated with the selected ID. 
+        Be kind in your response and action the user to follow you to the object.
         Copy the ID exactly from that object's line. Do not invent an ID.
         
         If there are multiple possible matches, choose the most relevant one.        
@@ -73,6 +74,7 @@ class SemanticQuerier(Node):
         
 
     def request_callback(self, msg):
+        
         self._request_queue.put(msg.data)
 
     def process_user_request(self):
