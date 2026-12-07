@@ -9,6 +9,14 @@ A user can then ask the robot what they are looking for, and the robot will infe
 
 ![System Diagram](system_diagram.jpg)
 
+## Demos
+Mapping Demo
+
+<video controls src="demo_videos/mapping_demo.mp4" title="Title"></video>
+
+Query Demo
+
+<video controls src="demo_videos/query_demo.mp4" title="Title"></video>
 ## Mobile Robot
 
 
@@ -78,11 +86,7 @@ ros2 launch robot_bringup auto_nav.launch.py use_amcl:=true map:=$HOME/my_map.ya
 
 In RViz, enable the `/map` display and set its durability policy to
 **Transient Local** so it receives the saved map. Use **2D Pose Estimate** to
-set the robot's initial position and heading on the map before sending a
-navigation goal. The saved map must match the simulated environment and any
-saved semantic object positions must belong to that same map coordinate frame.
-AMCL replaces SLAM as the `map -> odom` transform publisher; the existing EKF
-still provides `odom -> base_footprint`.
+set the robot's initial position and heading.
 
 Running the semantic mapper to build object database:
 ```bash
@@ -98,7 +102,6 @@ Running teleoperated control (useful for the mapping portion)
 ```bash
 python3 src/scripts/keyboard_teleop_pynput.py
 ```
-## Demo
 
 ## Future Work
 ### Sim-to-real transfer
