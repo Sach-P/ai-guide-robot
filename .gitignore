@@ -2,6 +2,6 @@
 install/*
 build/*
 log/*
-venv/*
+.venv/*
 cmd.txt
 **/__pycache__/*

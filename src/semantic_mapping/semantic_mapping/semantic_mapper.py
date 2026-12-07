@@ -114,7 +114,7 @@ class SemanticMapper(Node):
 
         self._map_id = 'my_world'
 
-        self._observations_path = Path.home() / '.ros' / 'semantic_observations_copy.jsonl'
+        self._observations_path = Path.home() / '.ros' / 'semantic_observations.jsonl'
         self._observations_path.parent.mkdir(parents=True, exist_ok=True)
         self.get_logger().info(f'Saving observations to {self._observations_path}')
 

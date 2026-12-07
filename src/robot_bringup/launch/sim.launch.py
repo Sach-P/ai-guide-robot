@@ -13,6 +13,7 @@ from launch_ros.actions import Node
 
 def launch_setup(context, *args, **kwargs):
     pkg = get_package_share_directory("rc_car_description")
+    bringup_pkg = get_package_share_directory("robot_bringup")
 
     use_rviz  = LaunchConfiguration("rviz").perform(context)
     publish_static_map_tf = LaunchConfiguration("publish_static_map_tf")
@@ -50,7 +51,12 @@ def launch_setup(context, *args, **kwargs):
         os.environ.get("LD_LIBRARY_PATH", ""),
     ]))
     gazebo = ExecuteProcess(
-        cmd=["gz", "sim", "-v", "4", "-r", world_path],
+        cmd=[
+            "gz", "sim", "-v", "4", "-r",
+            "--gui-config",
+            os.path.join(bringup_pkg, "config", "gazebo_gui.config"),
+            world_path,
+        ],
         output="screen",
         additional_env={"GZ_SIM_SYSTEM_PLUGIN_PATH": gz_plugin_path},
     )

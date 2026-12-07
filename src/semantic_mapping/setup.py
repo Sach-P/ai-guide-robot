@@ -22,9 +22,5 @@ setup(
             'pytest',
         ],
     },
-    entry_points={
-        'console_scripts': [
-            'semantic_mapper = semantic_mapping.semantic_mapper:main',
-        ],
-    },
+    scripts=['scripts/semantic_mapper'],
 )

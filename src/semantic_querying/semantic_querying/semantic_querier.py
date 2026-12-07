@@ -17,14 +17,16 @@ from rclpy.node import Node
 from std_msgs.msg import String
 
 OLLAMA_URL = 'http://localhost:11434/api/chat'
-MODEL = 'qwen3:4b'
+MODEL = 'qwen2.5:7b'
 
 
 SYSTEM = '''
         You are a guide robot. You get a user request and a JSON list of 
         known objects in the environment, each with an id and a description. 
         
-        Infer what the user means and Choose the object that best satisfies the user's request.
+        Infer what the user means and Choose ONE object that best satisfies the user's request. 
+        Do not ask follow up questions.
+        If the user request is ambiguous, choose the object that is most likely to satisfy the user's intent.
 
         Reply with JSON only: 
         
@@ -44,8 +46,8 @@ SYSTEM = '''
         Be kind in your response and action the user to follow you to the object.
         Copy the ID exactly from that object's line. Do not invent an ID.
         
-        If there are multiple possible matches, choose the most relevant one.        
-        '''
+        If there are multiple possible matches, choose the most relevant one.   
+'''
 
 
 class SemanticQuerier(Node):
@@ -149,20 +151,43 @@ class SemanticQuerier(Node):
             raise ValueError('No observations found')
 
         listing = '\n'.join(f'{o["observation_id"]}: {o["description"]}' for o in observations)
+        valid_ids = [o['observation_id'] for o in observations]
         
         response = requests.post(OLLAMA_URL, json={
             'model': MODEL,
             'stream': False,
-            'format': 'json',            
-            'options': {'temperature': 0},
+            'format': {
+                'type': 'object',
+                'properties': {
+                    'observation_id': {
+                        'type': ['string', 'null'],
+                        'enum': valid_ids + [None],
+                    },
+                    'response': {'type': 'string'},
+                },
+                'required': ['observation_id', 'response'],
+                'additionalProperties': False,
+            },
+            'options': {
+                'temperature': 0.2,
+                'repeat_penalty': 1.15,
+            },
             'messages': [
                 {'role': 'system', 'content': SYSTEM},
                 {'role': 'user', 'content': f'Objects:\n{listing}\n\nRequest: {request}'},
             ],
         }, timeout=60)
 
-        response.raise_for_status()
+        if not response.ok:
+            raise RuntimeError(
+                f'Ollama API returned HTTP {response.status_code}: {response.text}'
+            )
         result = json.loads(response.json()['message']['content'])
+        if (
+            not isinstance(result, dict)
+            or not {'observation_id', 'response'} <= result.keys()
+        ):
+            raise ValueError(f'Ollama returned an invalid object-selection response: {result!r}')
         chosen = result['observation_id']
         reply = result['response']
         if not isinstance(reply, str) or not reply.strip():
