@@ -5,7 +5,7 @@ from launch.actions import (
     DeclareLaunchArgument, TimerAction,
     OpaqueFunction, ExecuteProcess
 )
-from launch.conditions import UnlessCondition
+from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration, Command
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.actions import Node
@@ -13,10 +13,10 @@ from launch_ros.actions import Node
 
 def launch_setup(context, *args, **kwargs):
     pkg = get_package_share_directory("rc_car_description")
+    bringup_pkg = get_package_share_directory("robot_bringup")
 
     use_rviz  = LaunchConfiguration("rviz").perform(context)
-    use_slam_config = LaunchConfiguration("use_slam")
-    use_slam  = use_slam_config.perform(context)
+    publish_static_map_tf = LaunchConfiguration("publish_static_map_tf")
     world_arg = LaunchConfiguration("world").perform(context)
     x_pos     = LaunchConfiguration("x").perform(context)
     y_pos     = LaunchConfiguration("y").perform(context)
@@ -51,14 +51,19 @@ def launch_setup(context, *args, **kwargs):
         os.environ.get("LD_LIBRARY_PATH", ""),
     ]))
     gazebo = ExecuteProcess(
-        cmd=["gz", "sim", "-v", "4", "-r", world_path],
+        cmd=[
+            "gz", "sim", "-v", "4", "-r",
+            "--gui-config",
+            os.path.join(bringup_pkg, "config", "gazebo_gui.config"),
+            world_path,
+        ],
         output="screen",
         additional_env={"GZ_SIM_SYSTEM_PLUGIN_PATH": gz_plugin_path},
     )
 
     # ── 3. Spawn robot (delayed for Gazebo to start) ────────────
     spawn = TimerAction(
-        period=5.0,
+        period=7.0,
         actions=[Node(
             package="ros_gz_sim",
             executable="create",
@@ -82,7 +87,7 @@ def launch_setup(context, *args, **kwargs):
         arguments=[
             "/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock",
             "/imu/data@sensor_msgs/msg/Imu[gz.msgs.IMU",
-            # keep Gazebo truth odom on its own topic to avoid colliding with controller odom
+            # Raw wheel odometry is an input to the EKF.
             "/model/rc_car/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry",
             "/model/rc_car/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist",
             # model pose mapping for direct rc_car chassis pose
@@ -109,27 +114,14 @@ def launch_setup(context, *args, **kwargs):
         parameters=[{"use_sim_time": True}],
     )
 
-    # ── 5. Controllers ─────────────────────────────────────────
-    joint_state_broadcaster = TimerAction(
-        period=3.5,
-        actions=[Node(
-            package="controller_manager",
-            executable="spawner",
-            arguments=["joint_state_broadcaster",
-                       "--controller-manager", "/controller_manager"],
-            output="screen",
-            parameters=[{"use_sim_time": True}],
-        )],
-    )
-
-    # ── 6. Static TF: map -> odom (only when SLAM is disabled) ──
+    # ── 6. Static TF: map -> odom (only without SLAM or AMCL) ──
     map_to_odom = Node(
         package="tf2_ros",
         executable="static_transform_publisher",
         name="map_to_odom",
         arguments=["0", "0", "0", "0", "0", "0", "map", "odom"],
         parameters=[{"use_sim_time": True}],
-        condition=UnlessCondition(use_slam_config),
+        condition=IfCondition(publish_static_map_tf),
     )
 
     world_frame = 'odom'
@@ -146,22 +138,22 @@ def launch_setup(context, *args, **kwargs):
             'odom0': '/model/rc_car/odometry',
 
             'odom0_config': [
-                True,  True,  False,   # x, y, z
-                False, False, True,    # roll, pitch, yaw
-                True,  True,  False,   # vx, vy, vz
-                False, False, True,    # vroll, vpitch, vyaw
-                False, False, False
+                False, False, False,  # x, y, z
+                False, False, False,  # roll, pitch, yaw
+                True,  False, False,  # vx, vy, vz
+                False, False, False,  # vroll, vpitch, vyaw
+                False, False, False,  # ax, ay, az
             ],
             'odom0_queue_size': 10,
             'odom0_differential': False,
 
             'imu0': '/imu/data',
             'imu0_config': [
-                False, False, False,   # x, y, z
-                True,  True,  True,    # roll, pitch, yaw
-                False, False, False,   # vx, vy, vz
-                False, False, False,   # vroll, vpitch, vyaw
-                False, False, False
+                False, False, False,  # x, y, z
+                False, False, False,  # roll, pitch, yaw
+                False, False, False,  # vx, vy, vz
+                False, False, True,   # vroll, vpitch, vyaw
+                False, False, False,  # ax, ay, az
             ],
             'imu0_queue_size': 10,
             'imu0_differential': False,
@@ -173,7 +165,7 @@ def launch_setup(context, *args, **kwargs):
             'world_frame': world_frame,
 
             # OUTPUT
-            'publish_tf': False,
+            'publish_tf': True,
             'publish_acceleration': False,
 
             # SETTINGS
@@ -190,13 +182,6 @@ def launch_setup(context, *args, **kwargs):
             '/cmd_vel',
             '/model/rc_car/cmd_vel'
         ],
-        parameters=[{'use_sim_time': True}],
-    )
-
-    odom_tf_broadcaster = Node(
-        package='robot_bringup',
-        executable='broadcast_odom_tf.py',
-        output='screen',
         parameters=[{'use_sim_time': True}],
     )
 
@@ -225,11 +210,9 @@ def launch_setup(context, *args, **kwargs):
         gazebo,
         spawn,
         bridge,
-        joint_state_broadcaster,
         ekf_node,
         map_to_odom,
         cmd_vel_relay,
-        odom_tf_broadcaster,
     ]
     if use_rviz == "true":
         nodes.append(rviz_node)
@@ -241,8 +224,8 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument("rviz",  default_value="true",
             description="Launch RViz2"),
-        DeclareLaunchArgument("use_slam", default_value="false",
-            description="Disable static map->odom when using SLAM"),
+        DeclareLaunchArgument("publish_static_map_tf", default_value="true",
+            description="Publish a static map->odom transform; disable when using SLAM or AMCL"),
         DeclareLaunchArgument("world", default_value="",
             description="Path to SDF world"),
         DeclareLaunchArgument("x",     default_value="-2.74",

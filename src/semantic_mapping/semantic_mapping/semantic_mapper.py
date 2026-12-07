@@ -47,6 +47,22 @@ In the description, put a confidence value 0-100.
 Return [] if there are no identifiable objects.
 """
 
+def transform_points(points, tf):
+    t = tf.transform.translation
+    q = tf.transform.rotation
+    rotation_matrix = quaternion_to_matrix([q.x, q.y, q.z, q.w])
+    translation_vector = np.array([t.x, t.y, t.z])
+    return np.dot(points, rotation_matrix.T) + translation_vector
+
+
+def quaternion_to_matrix(q):
+    x, y, z, w = q
+    return np.array([
+        [1 - 2*(y**2 + z**2),     2*(x*y - z*w),     2*(x*z + y*w)],
+        [    2*(x*y + z*w), 1 - 2*(x**2 + z**2),     2*(y*z - x*w)],
+        [    2*(x*z - y*w),     2*(y*z + x*w), 1 - 2*(x**2 + y**2)]                                                                                                                                                                                                                                                                                                                                                                                                    
+    ])
+
 class SemanticMapper(Node):
     def __init__(self):
         super().__init__('semantic_mapper')
@@ -159,7 +175,7 @@ class SemanticMapper(Node):
             self.get_logger().warning(f'No depth points')
             return
 
-        self._inference_points = self.transform_points(points, tf_camera_map)
+        self._inference_points = transform_points(points, tf_camera_map)
         self._inference_image_msg = image_msg
         self._future = self._worker.submit(self.describe_image, image)
 
@@ -338,23 +354,6 @@ class SemanticMapper(Node):
             image[top:bottom, left:right],
         )
         cv2.putText(image, text, origin, font, font_scale, text_color, thickness)
-
-
-    def transform_points(self, points, tf):
-        t = tf.transform.translation
-        q = tf.transform.rotation
-        rotation_matrix = self.quaternion_to_matrix([q.x, q.y, q.z, q.w])
-        translation_vector = np.array([t.x, t.y, t.z])
-        return np.dot(points, rotation_matrix.T) + translation_vector
-
-
-    def quaternion_to_matrix(self, q):
-        x, y, z, w = q
-        return np.array([
-            [1 - 2*(y**2 + z**2),     2*(x*y - z*w),     2*(x*z + y*w)],
-            [    2*(x*y + z*w), 1 - 2*(x**2 + z**2),     2*(y*z - x*w)],
-            [    2*(x*z - y*w),     2*(y*z + x*w), 1 - 2*(x**2 + y**2)]                                                                                                                                                                                                                                                                                                                                                                                                    
-        ])
 
     def shutdown_worker(self):
         self._worker.shutdown(wait=True)

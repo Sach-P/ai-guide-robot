@@ -22,9 +22,5 @@ setup(
             'pytest',
         ],
     },
-    entry_points={
-        'console_scripts': [
-            'semantic_querier = semantic_querying.semantic_querier:main'
-        ],
-    },
+    scripts=['scripts/semantic_querier'],
 )

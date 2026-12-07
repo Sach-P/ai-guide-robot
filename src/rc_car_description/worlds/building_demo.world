@@ -171,6 +171,51 @@
       </link>
     </model>
 
+    <!-- A stationary bicycle in the southwest wing. -->
+    <model name="bicycle">
+      <static>true</static><pose>-8.5 -7.5 0 0 0 0</pose>
+      <link name="link">
+        <collision name="rear_wheel_collision"><pose>-0.55 0 0.34 1.5708 0 0</pose><geometry><cylinder><radius>0.34</radius><length>0.08</length></cylinder></geometry></collision>
+        <collision name="front_wheel_collision"><pose>0.55 0 0.34 1.5708 0 0</pose><geometry><cylinder><radius>0.34</radius><length>0.08</length></cylinder></geometry></collision>
+        <collision name="frame_collision"><pose>0 0 0.62 0 0 0</pose><geometry><box><size>0.85 0.12 0.56</size></box></geometry></collision>
+        <visual name="rear_rim_1"><pose>-0.4298 0 0.6302 0 0.3927 0</pose><geometry><box><size>0.26 0.06 0.035</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="rear_rim_2"><pose>-0.2598 0 0.4602 0 1.1781 0</pose><geometry><box><size>0.26 0.06 0.035</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="rear_rim_3"><pose>-0.2598 0 0.2198 0 -1.1781 0</pose><geometry><box><size>0.26 0.06 0.035</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="rear_rim_4"><pose>-0.4298 0 0.0498 0 -0.3927 0</pose><geometry><box><size>0.26 0.06 0.035</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="rear_rim_5"><pose>-0.6702 0 0.0498 0 0.3927 0</pose><geometry><box><size>0.26 0.06 0.035</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="rear_rim_6"><pose>-0.8402 0 0.2198 0 1.1781 0</pose><geometry><box><size>0.26 0.06 0.035</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="rear_rim_7"><pose>-0.8402 0 0.4602 0 -1.1781 0</pose><geometry><box><size>0.26 0.06 0.035</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="rear_rim_8"><pose>-0.6702 0 0.6302 0 -0.3927 0</pose><geometry><box><size>0.26 0.06 0.035</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="front_rim_1"><pose>0.6702 0 0.6302 0 0.3927 0</pose><geometry><box><size>0.26 0.06 0.035</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="front_rim_2"><pose>0.8402 0 0.4602 0 1.1781 0</pose><geometry><box><size>0.26 0.06 0.035</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="front_rim_3"><pose>0.8402 0 0.2198 0 -1.1781 0</pose><geometry><box><size>0.26 0.06 0.035</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="front_rim_4"><pose>0.6702 0 0.0498 0 -0.3927 0</pose><geometry><box><size>0.26 0.06 0.035</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="front_rim_5"><pose>0.4298 0 0.0498 0 0.3927 0</pose><geometry><box><size>0.26 0.06 0.035</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="front_rim_6"><pose>0.2598 0 0.2198 0 1.1781 0</pose><geometry><box><size>0.26 0.06 0.035</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="front_rim_7"><pose>0.2598 0 0.4602 0 -1.1781 0</pose><geometry><box><size>0.26 0.06 0.035</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="front_rim_8"><pose>0.4298 0 0.6302 0 -0.3927 0</pose><geometry><box><size>0.26 0.06 0.035</size></box></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="rear_spoke_vertical"><pose>-0.55 0 0.34 0 0 0</pose><geometry><cylinder><radius>0.009</radius><length>0.64</length></cylinder></geometry><material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.7 0.7 0.7 1</diffuse></material></visual>
+        <visual name="rear_spoke_horizontal"><pose>-0.55 0 0.34 0 1.5708 0</pose><geometry><cylinder><radius>0.009</radius><length>0.64</length></cylinder></geometry><material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.7 0.7 0.7 1</diffuse></material></visual>
+        <visual name="front_spoke_vertical"><pose>0.55 0 0.34 0 0 0</pose><geometry><cylinder><radius>0.009</radius><length>0.64</length></cylinder></geometry><material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.7 0.7 0.7 1</diffuse></material></visual>
+        <visual name="front_spoke_horizontal"><pose>0.55 0 0.34 0 1.5708 0</pose><geometry><cylinder><radius>0.009</radius><length>0.64</length></cylinder></geometry><material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.7 0.7 0.7 1</diffuse></material></visual>
+        <visual name="rear_hub"><pose>-0.55 0 0.34 1.5708 0 0</pose><geometry><cylinder><radius>0.035</radius><length>0.12</length></cylinder></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+        <visual name="front_hub"><pose>0.55 0 0.34 1.5708 0 0</pose><geometry><cylinder><radius>0.035</radius><length>0.12</length></cylinder></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+        <visual name="rear_stay"><pose>-0.375 0 0.595 0 0.601 0</pose><geometry><cylinder><radius>0.024</radius><length>0.619</length></cylinder></geometry><material><ambient>0.05 0.12 0.5 1</ambient><diffuse>0.08 0.28 0.85 1</diffuse></material></visual>
+        <visual name="chain_stay"><pose>-0.30 0 0.34 0 1.5708 0</pose><geometry><cylinder><radius>0.023</radius><length>0.5</length></cylinder></geometry><material><ambient>0.05 0.12 0.5 1</ambient><diffuse>0.08 0.28 0.85 1</diffuse></material></visual>
+        <visual name="seat_tube"><pose>-0.125 0 0.595 0 -0.286 0</pose><geometry><cylinder><radius>0.027</radius><length>0.532</length></cylinder></geometry><material><ambient>0.05 0.12 0.5 1</ambient><diffuse>0.08 0.28 0.85 1</diffuse></material></visual>
+        <visual name="top_tube"><pose>0.075 0 0.825 0 1.480 0</pose><geometry><cylinder><radius>0.025</radius><length>0.552</length></cylinder></geometry><material><ambient>0.05 0.12 0.5 1</ambient><diffuse>0.08 0.28 0.85 1</diffuse></material></visual>
+        <visual name="down_tube"><pose>0.15 0 0.57 0 0.716 0</pose><geometry><cylinder><radius>0.03</radius><length>0.610</length></cylinder></geometry><material><ambient>0.05 0.12 0.5 1</ambient><diffuse>0.08 0.28 0.85 1</diffuse></material></visual>
+        <visual name="front_fork"><pose>0.45 0 0.57 0 -0.410 0</pose><geometry><cylinder><radius>0.025</radius><length>0.502</length></cylinder></geometry><material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.55 0.55 0.55 1</diffuse></material></visual>
+        <visual name="seat_post"><pose>-0.20 0 0.895 0 0 0</pose><geometry><cylinder><radius>0.02</radius><length>0.1</length></cylinder></geometry><material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.5 0.5 0.5 1</diffuse></material></visual>
+        <visual name="saddle"><pose>-0.23 0 0.955 0 0 0</pose><geometry><box><size>0.24 0.14 0.05</size></box></geometry><material><ambient>0.03 0.03 0.03 1</ambient><diffuse>0.08 0.08 0.08 1</diffuse></material></visual>
+        <visual name="handlebar_stem"><pose>0.35 0 0.90 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.2</length></cylinder></geometry><material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.5 0.5 0.5 1</diffuse></material></visual>
+        <visual name="handlebar"><pose>0.35 0 1.0 1.5708 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.45</length></cylinder></geometry><material><ambient>0.05 0.05 0.05 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material></visual>
+        <visual name="crank"><pose>-0.05 0 0.34 1.5708 0 0</pose><geometry><cylinder><radius>0.08</radius><length>0.14</length></cylinder></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.4 0.4 0.4 1</diffuse></material></visual>
+        <visual name="pedal"><pose>-0.05 0.16 0.23 0 0 0</pose><geometry><box><size>0.14 0.10 0.035</size></box></geometry><material><ambient>0.03 0.03 0.03 1</ambient><diffuse>0.08 0.08 0.08 1</diffuse></material></visual>
+        <visual name="crank_arm"><pose>-0.05 0.11 0.285 0 0 0</pose><geometry><box><size>0.025 0.025 0.11</size></box></geometry><material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.5 0.5 0.5 1</diffuse></material></visual>
+      </link>
+    </model>
+
     <!-- Waiting area in the northwest wing. -->
     <model name="waiting_table">
       <static>true</static><pose>-9 6 0 0 0 0.3</pose>
@@ -194,8 +239,8 @@
         <visual name="leg_right"><pose>0 0.2 0.22 0 0 0</pose><geometry><box><size>0.4 0.06 0.44</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="waiting_chair_east">
-      <static>true</static><pose>-7.6 6 0 0 0 3.14159265</pose>
+    <model name="waiting_chair_north">
+      <static>true</static><pose>-9 7.2 0 0 0 -1.57079633</pose>
       <link name="link">
         <collision name="seat_collision"><pose>0 0 0.48 0 0 0</pose><geometry><box><size>0.55 0.55 0.12</size></box></geometry></collision>
         <collision name="back_collision"><pose>-0.24 0 0.78 0 0 0</pose><geometry><box><size>0.08 0.55 0.68</size></box></geometry></collision>
@@ -219,32 +264,8 @@
       </link>
     </model>
 
-    <model name="dog">
-      <static>true</static><pose>10.7 7 0 0 0 -2.35619</pose>
-      <link name="link">
-        <collision name="body_collision"><pose>0 0 0.32 0 0 0</pose><geometry><box><size>0.8 0.42 0.64</size></box></geometry></collision>
-        <collision name="head_collision"><pose>0.42 0 0.67 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry></collision>
-        <visual name="body"><pose>0 0 0.43 0 1.5708 0</pose><geometry><cylinder><radius>0.22</radius><length>0.55</length></cylinder></geometry><material><ambient>0.42 0.23 0.1 1</ambient><diffuse>0.72 0.43 0.2 1</diffuse></material></visual>
-        <visual name="chest"><pose>0.27 0 0.43 0 0 0</pose><geometry><sphere><radius>0.22</radius></sphere></geometry><material><ambient>0.42 0.23 0.1 1</ambient><diffuse>0.72 0.43 0.2 1</diffuse></material></visual>
-        <visual name="rump"><pose>-0.27 0 0.43 0 0 0</pose><geometry><sphere><radius>0.22</radius></sphere></geometry><material><ambient>0.42 0.23 0.1 1</ambient><diffuse>0.72 0.43 0.2 1</diffuse></material></visual>
-        <visual name="front_left_leg"><pose>0.24 0.14 0.19 0 0 0</pose><geometry><cylinder><radius>0.065</radius><length>0.38</length></cylinder></geometry><material><ambient>0.42 0.23 0.1 1</ambient><diffuse>0.72 0.43 0.2 1</diffuse></material></visual>
-        <visual name="front_right_leg"><pose>0.24 -0.14 0.19 0 0 0</pose><geometry><cylinder><radius>0.065</radius><length>0.38</length></cylinder></geometry><material><ambient>0.42 0.23 0.1 1</ambient><diffuse>0.72 0.43 0.2 1</diffuse></material></visual>
-        <visual name="back_left_leg"><pose>-0.24 0.14 0.19 0 0 0</pose><geometry><cylinder><radius>0.07</radius><length>0.38</length></cylinder></geometry><material><ambient>0.42 0.23 0.1 1</ambient><diffuse>0.72 0.43 0.2 1</diffuse></material></visual>
-        <visual name="back_right_leg"><pose>-0.24 -0.14 0.19 0 0 0</pose><geometry><cylinder><radius>0.07</radius><length>0.38</length></cylinder></geometry><material><ambient>0.42 0.23 0.1 1</ambient><diffuse>0.72 0.43 0.2 1</diffuse></material></visual>
-        <visual name="head"><pose>0.4 0 0.66 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.42 0.23 0.1 1</ambient><diffuse>0.72 0.43 0.2 1</diffuse></material></visual>
-        <visual name="muzzle"><pose>0.56 0 0.61 0 0 0</pose><geometry><sphere><radius>0.11</radius></sphere></geometry><material><ambient>0.65 0.5 0.3 1</ambient><diffuse>0.9 0.75 0.5 1</diffuse></material></visual>
-        <visual name="nose"><pose>0.655 0 0.635 0 0 0</pose><geometry><sphere><radius>0.045</radius></sphere></geometry><material><ambient>0.025 0.02 0.015 1</ambient><diffuse>0.05 0.04 0.03 1</diffuse></material></visual>
-        <visual name="left_eye"><pose>0.51 0.11 0.72 0 0 0</pose><geometry><sphere><radius>0.025</radius></sphere></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
-        <visual name="right_eye"><pose>0.51 -0.11 0.72 0 0 0</pose><geometry><sphere><radius>0.025</radius></sphere></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
-        <visual name="left_ear"><pose>0.34 0.17 0.66 0.2 0 0</pose><geometry><cylinder><radius>0.07</radius><length>0.21</length></cylinder></geometry><material><ambient>0.22 0.1 0.04 1</ambient><diffuse>0.38 0.18 0.07 1</diffuse></material></visual>
-        <visual name="right_ear"><pose>0.34 -0.17 0.66 -0.2 0 0</pose><geometry><cylinder><radius>0.07</radius><length>0.21</length></cylinder></geometry><material><ambient>0.22 0.1 0.04 1</ambient><diffuse>0.38 0.18 0.07 1</diffuse></material></visual>
-        <visual name="tail"><pose>-0.48 0 0.58 0 -0.9 0</pose><geometry><cylinder><radius>0.045</radius><length>0.36</length></cylinder></geometry><material><ambient>0.42 0.23 0.1 1</ambient><diffuse>0.72 0.43 0.2 1</diffuse></material></visual>
-        <visual name="collar"><pose>0.31 0 0.57 0 1.5708 0</pose><geometry><cylinder><radius>0.165</radius><length>0.055</length></cylinder></geometry><material><ambient>0.45 0.03 0.03 1</ambient><diffuse>0.85 0.06 0.05 1</diffuse></material></visual>
-      </link>
-    </model>
-
     <model name="red_sofa">
-      <static>true</static><pose>-4.0 2.85 0 0 0 0</pose>
+      <static>true</static><pose>-0.99 2.85 0 0 0 0</pose>
       <link name="link">
         <collision name="collision_base"><pose>0 0 0.28 0 0 0</pose><geometry><box><size>1.8 0.8 0.56</size></box></geometry></collision>
         <collision name="collision_back"><pose>0 0.32 0.75 0 0 0</pose><geometry><box><size>1.8 0.16 0.65</size></box></geometry></collision>
@@ -259,7 +280,7 @@
 
     <!-- A television opposite the sofa, with a non-text landscape on its screen. -->
     <model name="television">
-      <static>true</static><pose>-4 -3.32 0 0 0 0</pose>
+      <static>true</static><pose>-0.99 -3.32 0 0 0 0</pose>
       <link name="link">
         <collision name="collision_screen"><pose>0 0 1.15 0 0 0</pose><geometry><box><size>1.45 0.14 0.9</size></box></geometry></collision>
         <collision name="collision_console"><pose>0 0.19 0.28 0 0 0</pose><geometry><box><size>1.65 0.5 0.56</size></box></geometry></collision>
@@ -279,9 +300,9 @@
       </link>
     </model>
 
-    <!-- Mini basketball hoop mounted on the north side of the hallway. -->
+    <!-- Mini basketball hoop mounted on the east wall of the southeast wing. -->
     <model name="basketball_hoop">
-      <static>true</static><pose>1.4 3.32 0 0 0 0</pose>
+      <static>true</static><pose>11.84 -6.25 0 0 0 -1.57079633</pose>
       <link name="link">
         <collision name="collision_backboard"><pose>0 0 1.85 0 0 0</pose><geometry><box><size>0.8 0.12 0.6</size></box></geometry></collision>
         <visual name="backboard"><pose>0 0 1.85 0 0 0</pose><geometry><box><size>0.8 0.12 0.6</size></box></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
@@ -301,67 +322,19 @@
       </link>
     </model>
     <model name="basketball">
-      <static>true</static><pose>1.4 3.02 0.12 0 0 0</pose>
+      <static>true</static><pose>11.25 -6.25 0.12 0 0 0</pose>
       <link name="link">
         <collision name="collision_ball"><geometry><sphere><radius>0.12</radius></sphere></geometry></collision>
         <visual name="ball"><geometry><sphere><radius>0.12</radius></sphere></geometry><material><ambient>0.8 0.22 0.02 1</ambient><diffuse>1 0.4 0.04 1</diffuse></material></visual>
-        <visual name="seams"><geometry><mesh><uri>building_demo_assets/basketball_seams.obj</uri></mesh></geometry><material><ambient>0.03 0.02 0.01 1</ambient><diffuse>0.06 0.04 0.02 1</diffuse></material></visual>
-      </link>
-    </model>
-
-    <!-- The treadmill sits along the south wall of the southeast wing. -->
-    <model name="treadmill">
-      <static>true</static><pose>10.25 -8.48 0 0 0 0</pose>
-      <link name="link">
-        <collision name="collision_deck"><pose>0 0 0.18 0 0 0</pose><geometry><box><size>1.8 0.8 0.36</size></box></geometry></collision>
-        <collision name="collision_console"><pose>0.7 0 0.9 0 0 0</pose><geometry><box><size>0.22 0.8 1.1</size></box></geometry></collision>
-        <visual name="base"><pose>0 0 0.16 0 0 0</pose><geometry><box><size>1.8 0.8 0.32</size></box></geometry><material><ambient>0.22 0.22 0.22 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse></material></visual>
-        <visual name="running_belt"><pose>-0.15 0 0.33 0 0 0</pose><geometry><box><size>1.35 0.62 0.03</size></box></geometry><material><ambient>0.04 0.04 0.04 1</ambient><diffuse>0.08 0.08 0.08 1</diffuse></material></visual>
-        <visual name="side_left"><pose>0 0.37 0.38 0 0 0</pose><geometry><box><size>1.7 0.06 0.12</size></box></geometry><material><ambient>0.5 0.5 0.52 1</ambient><diffuse>0.7 0.7 0.72 1</diffuse></material></visual>
-        <visual name="side_right"><pose>0 -0.37 0.38 0 0 0</pose><geometry><box><size>1.7 0.06 0.12</size></box></geometry><material><ambient>0.5 0.5 0.52 1</ambient><diffuse>0.7 0.7 0.72 1</diffuse></material></visual>
-        <visual name="post_left"><pose>0.65 0.32 0.85 0 0 0</pose><geometry><box><size>0.08 0.08 1.05</size></box></geometry><material><ambient>0.5 0.5 0.52 1</ambient><diffuse>0.7 0.7 0.72 1</diffuse></material></visual>
-        <visual name="post_right"><pose>0.65 -0.32 0.85 0 0 0</pose><geometry><box><size>0.08 0.08 1.05</size></box></geometry><material><ambient>0.5 0.5 0.52 1</ambient><diffuse>0.7 0.7 0.72 1</diffuse></material></visual>
-        <visual name="console"><pose>0.62 0 1.38 0 0 0</pose><geometry><box><size>0.3 0.8 0.16</size></box></geometry><material><ambient>0.1 0.1 0.12 1</ambient><diffuse>0.2 0.2 0.22 1</diffuse></material></visual>
-        <visual name="screen"><pose>0.6 0 1.47 0 0 0</pose><geometry><box><size>0.18 0.3 0.02</size></box></geometry><material><ambient>0.08 0.35 0.55 1</ambient><diffuse>0.12 0.55 0.8 1</diffuse></material></visual>
-      </link>
-    </model>
-    <!-- Static figures are obstacles, not animated pedestrians. -->
-    <model name="person_blue">
-      <static>true</static><pose>-5.8 -7.7 0 0 0 0</pose>
-      <link name="link">
-        <collision name="collision_body"><pose>0 0 0.85 0 0 0</pose><geometry><cylinder><radius>0.25</radius><length>1.7</length></cylinder></geometry></collision>
-        <visual name="head"><pose>0 0 1.57 0 0 0</pose><geometry><sphere><radius>0.15</radius></sphere></geometry><material><ambient>0.62 0.4 0.27 1</ambient><diffuse>0.8 0.57 0.4 1</diffuse></material></visual>
-        <visual name="hair"><pose>-0.015 0 1.68 0 0 0</pose><geometry><sphere><radius>0.13</radius></sphere></geometry><material><ambient>0.1 0.06 0.04 1</ambient><diffuse>0.18 0.1 0.06 1</diffuse></material></visual>
-        <visual name="nose"><pose>0.14 0 1.57 0 0 0</pose><geometry><sphere><radius>0.035</radius></sphere></geometry><material><ambient>0.62 0.4 0.27 1</ambient><diffuse>0.8 0.57 0.4 1</diffuse></material></visual>
-        <visual name="torso"><pose>0 0 1.14 0 0 0</pose><geometry><box><size>0.22 0.45 0.58</size></box></geometry><material><ambient>0.06 0.2 0.5 1</ambient><diffuse>0.1 0.35 0.8 1</diffuse></material></visual>
-        <visual name="left_leg"><pose>0 0.11 0.43 0 0 0</pose><geometry><box><size>0.16 0.18 0.86</size></box></geometry><material><ambient>0.08 0.08 0.1 1</ambient><diffuse>0.16 0.16 0.2 1</diffuse></material></visual>
-        <visual name="right_leg"><pose>0 -0.11 0.43 0 0 0</pose><geometry><box><size>0.16 0.18 0.86</size></box></geometry><material><ambient>0.08 0.08 0.1 1</ambient><diffuse>0.16 0.16 0.2 1</diffuse></material></visual>
-        <visual name="left_arm"><pose>0 0.28 1.1 0 0 0</pose><geometry><cylinder><radius>0.08</radius><length>0.55</length></cylinder></geometry><material><ambient>0.06 0.2 0.5 1</ambient><diffuse>0.1 0.35 0.8 1</diffuse></material></visual>
-        <visual name="right_arm"><pose>0.12 -0.28 1.1 0 0.5 0</pose><geometry><cylinder><radius>0.08</radius><length>0.55</length></cylinder></geometry><material><ambient>0.06 0.2 0.5 1</ambient><diffuse>0.1 0.35 0.8 1</diffuse></material></visual>
-        <visual name="left_shoe"><pose>0.06 0.11 0.06 0 0 0</pose><geometry><box><size>0.28 0.19 0.12</size></box></geometry><material><ambient>0.04 0.04 0.04 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
-        <visual name="right_shoe"><pose>0.06 -0.11 0.06 0 0 0</pose><geometry><box><size>0.28 0.19 0.12</size></box></geometry><material><ambient>0.04 0.04 0.04 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name="person_red">
-      <static>true</static><pose>-4.5 -7.7 0 0 0 3.14159265</pose>
-      <link name="link">
-        <collision name="collision_body"><pose>0 0 0.85 0 0 0</pose><geometry><cylinder><radius>0.25</radius><length>1.7</length></cylinder></geometry></collision>
-        <visual name="head"><pose>0 0 1.57 0 0 0</pose><geometry><sphere><radius>0.15</radius></sphere></geometry><material><ambient>0.75 0.52 0.38 1</ambient><diffuse>0.95 0.7 0.53 1</diffuse></material></visual>
-        <visual name="hair"><pose>-0.015 0 1.68 0 0 0</pose><geometry><sphere><radius>0.13</radius></sphere></geometry><material><ambient>0.18 0.1 0.04 1</ambient><diffuse>0.3 0.18 0.07 1</diffuse></material></visual>
-        <visual name="nose"><pose>0.14 0 1.57 0 0 0</pose><geometry><sphere><radius>0.035</radius></sphere></geometry><material><ambient>0.75 0.52 0.38 1</ambient><diffuse>0.95 0.7 0.53 1</diffuse></material></visual>
-        <visual name="torso"><pose>0 0 1.14 0 0 0</pose><geometry><box><size>0.22 0.45 0.58</size></box></geometry><material><ambient>0.55 0.08 0.06 1</ambient><diffuse>0.8 0.15 0.1 1</diffuse></material></visual>
-        <visual name="left_leg"><pose>0 0.11 0.43 0 0 0</pose><geometry><box><size>0.16 0.18 0.86</size></box></geometry><material><ambient>0.12 0.12 0.15 1</ambient><diffuse>0.22 0.22 0.27 1</diffuse></material></visual>
-        <visual name="right_leg"><pose>0 -0.11 0.43 0 0 0</pose><geometry><box><size>0.16 0.18 0.86</size></box></geometry><material><ambient>0.12 0.12 0.15 1</ambient><diffuse>0.22 0.22 0.27 1</diffuse></material></visual>
-        <visual name="left_arm"><pose>0.12 0.28 1.1 0 0.5 0</pose><geometry><cylinder><radius>0.08</radius><length>0.55</length></cylinder></geometry><material><ambient>0.55 0.08 0.06 1</ambient><diffuse>0.8 0.15 0.1 1</diffuse></material></visual>
-        <visual name="right_arm"><pose>0 -0.28 1.1 0 0 0</pose><geometry><cylinder><radius>0.08</radius><length>0.55</length></cylinder></geometry><material><ambient>0.55 0.08 0.06 1</ambient><diffuse>0.8 0.15 0.1 1</diffuse></material></visual>
-        <visual name="left_shoe"><pose>0.06 0.11 0.06 0 0 0</pose><geometry><box><size>0.28 0.19 0.12</size></box></geometry><material><ambient>0.04 0.04 0.04 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
-        <visual name="right_shoe"><pose>0.06 -0.11 0.06 0 0 0</pose><geometry><box><size>0.28 0.19 0.12</size></box></geometry><material><ambient>0.04 0.04 0.04 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+        <visual name="seam_horizontal"><geometry><cylinder><radius>0.122</radius><length>0.006</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.03 0.03 0.03 1</diffuse></material></visual>
+        <visual name="seam_vertical_x"><pose>0 0 0 0 1.57079633 0</pose><geometry><cylinder><radius>0.122</radius><length>0.006</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.03 0.03 0.03 1</diffuse></material></visual>
+        <visual name="seam_vertical_y"><pose>0 0 0 1.57079633 0 0</pose><geometry><cylinder><radius>0.122</radius><length>0.006</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.03 0.03 0.03 1</diffuse></material></visual>
       </link>
     </model>
 
     <!-- The pot is collidable; foliage is decorative. -->
     <model name="potted_plant">
-      <static>true</static><pose>7.5 0.2 0 0 0 0</pose>
+      <static>true</static><pose>-7.5 0.2 0 0 0 0</pose>
       <link name="link">
         <collision name="collision_pot"><pose>0 0 0.3 0 0 0</pose><geometry><cylinder><radius>0.3</radius><length>0.6</length></cylinder></geometry></collision>
         <visual name="pot"><pose>0 0 0.3 0 0 0</pose><geometry><cylinder><radius>0.3</radius><length>0.6</length></cylinder></geometry><material><ambient>0.45 0.2 0.1 1</ambient><diffuse>0.65 0.3 0.15 1</diffuse></material></visual>
@@ -378,7 +351,7 @@
     </model>
 
     <model name="fire_extinguisher">
-      <static>true</static><pose>-1.99 3.25 0 0 0 0</pose>
+      <static>true</static><pose>-4.0 3.25 0 0 0 0</pose>
       <link name="link">
         <collision name="collision_body"><pose>0 0 0.5 0 0 0</pose><geometry><cylinder><radius>0.14</radius><length>1</length></cylinder></geometry></collision>
         <visual name="body"><pose>0 0 0.5 0 0 0</pose><geometry><cylinder><radius>0.14</radius><length>1</length></cylinder></geometry><material><ambient>0.65 0.02 0.02 1</ambient><diffuse>0.9 0.03 0.03 1</diffuse></material></visual>
