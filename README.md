@@ -96,7 +96,7 @@ Run the semantic mapper to build object database:
 ros2 run semantic_mapping semantic_mapper
 ```
 
-Run teleoperated control (useful for the mapping portion)
+Run teleoperated control (useful for the mapping portion):
 ```bash
 python3 src/scripts/keyboard_teleop_pynput.py
 ```
@@ -107,7 +107,7 @@ Run the semantic querier to find object positions based on a given prompt:
 ```bash
 ros2 run semantic_querying semantic_querier
 ```
-Run the chat UI
+Run the chat UIL:
 ```bash
 streamlit run src/semantic_querying/semantic_querying/chat_client.py
 ```
