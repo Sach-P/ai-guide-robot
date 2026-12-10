@@ -10,9 +10,11 @@ A user can then ask the robot what they are looking for, and the robot will infe
 ![System Diagram](system_diagram.jpg)
 
 ## Demos
+Mapping demo
+![Mapping demo video](demo_videos/mapping_preview.gif)
 
-- [![Mapping demo video](ai-guide-robot/demo_videos/mapping_preview.gif)]
-- [![Query demo video](ai-guide-robot/demo_videos/query_preview.gif)]
+Query demo
+![Query demo video](demo_videos/query_preview.gif)
 
 ## Mobile Robot
 
