@@ -1,19 +1,21 @@
 # AI Guide Robot
-AI Guide Robot can help users navigate any environement.
+AI Guide Robot can help users navigate any environment.
 
-AI Guide Robot makes use of a VLM to identify distict objects in any environment. A camera on the mobile robot feeds th VLM images to reason over, and the positions of these objects get stored in a database.
+AI Guide Robot makes use of a VLM to identify distinct objects in any environment. A camera on the mobile robot feeds the VLM images to reason over, and the positions of these objects get stored in a JSON file.
 
-A user can then ask the robot what they are looking for, and the robot will infer, using an LLM, the most relavent object it found in the environment and will guide the user to the objects position.
+A user can then ask the robot what they are looking for, and the robot will infer, using an LLM, the most relevant object it found in the environment and will guide the user to the objects position.
 
 ## System Diagram
 
 ![System Diagram](system_diagram.jpg)
 
 ## Demos
-Mapping demo
+**Mapping demo**
+
 ![Mapping demo video](demo_videos/mapping_preview.gif)
 
-Query demo
+**Query demo**
+
 ![Query demo video](demo_videos/query_preview.gif)
 
 ## Mobile Robot
@@ -59,9 +61,9 @@ source install/setup.bash
 Install Ollama and download the LLM:
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
-ollama pull qwen3:4b
+ollama pull qwen2.5:7b
 ```
-You may change the VLM and LLM based on your hardware constraints.
+You may change the VLM and LLM based on your hardware constraints. The mapper currently uses Qwen3-VL-2B-Instruct.
 
 ## Usage
 Full robot bringup with NAV2 and slam_toolbox stack + Gazebo environment
@@ -87,20 +89,29 @@ In RViz, enable the `/map` display and set its durability policy to
 **Transient Local** so it receives the saved map. Use **2D Pose Estimate** to
 set the robot's initial position and heading.
 
-Running the semantic mapper to build object database:
+**Semantic Mapping**
+
+Run the semantic mapper to build object database:
 ```bash
 ros2 run semantic_mapping semantic_mapper
 ```
 
-Running the semantic querier to find object positions based on a given prompt:
-```bash
-ros2 run semantic_querying semantic_querier
-```
-
-Running teleoperated control (useful for the mapping portion)
+Run teleoperated control (useful for the mapping portion)
 ```bash
 python3 src/scripts/keyboard_teleop_pynput.py
 ```
+
+**Semantic Querying**
+
+Run the semantic querier to find object positions based on a given prompt:
+```bash
+ros2 run semantic_querying semantic_querier
+```
+Run the chat UI
+```bash
+streamlit run src/semantic_querying/semantic_querying/chat_client.py
+```
+
 
 ## Future Work
 ### Sim-to-real transfer
